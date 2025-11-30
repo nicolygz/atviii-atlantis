@@ -3,6 +3,9 @@ import MenuPrincipal from "../menus/menuPricipal"
 import ListagemAcomodacoes from "./listagemAcomodacoes"
 import TipoCadastroCliente from "./tipoCadastroCliente"
 import TipoListagemClientes from "./tipoListagemClientes"
+import CadastroHospedagem from "./cadastroHospedagem"
+import ListagemHospedagens from "./listagemHospedagens"
+import FinalizarHospedagem from "./finalizarHospedagem"
 
 export default class Principal extends Processo {
     constructor() {
@@ -24,6 +27,18 @@ export default class Principal extends Processo {
                 break
             case 5:
                 this.processo = new ListagemAcomodacoes()
+                this.processo.processar()
+                break
+            case 6:
+                this.processo = new CadastroHospedagem()
+                this.processo.processar()
+                break
+            case 7:
+                this.processo = new ListagemHospedagens()
+                this.processo.processar()
+                break
+            case 8:
+                this.processo = new FinalizarHospedagem()
                 this.processo.processar()
                 break
             case 0:
